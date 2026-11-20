@@ -111,6 +111,7 @@ SELECT DISTINCT NAAQS_Primary_Monitor
                ,QA_Primary_Monitor
 FROM dbo.EPA_PM25_Raw
 
+
 /* 11. Percent Complete ---------------------------------- */
 SELECT Percent_Complete
       ,COUNT(*) AS Row_Count
