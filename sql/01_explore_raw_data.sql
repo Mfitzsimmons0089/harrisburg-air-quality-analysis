@@ -100,7 +100,7 @@ GROUP BY Method_Code, Method_Description
 ORDER BY Row_Count DESC
 
 
-/* 11. Quick look at the coded columns ---------------------------------- */
+/* 10. Quick look at the coded columns ---------------------------------- */
 SELECT DISTINCT Dominant_Source 
 FROM dbo.EPA_PM25_Raw
 
@@ -110,3 +110,18 @@ FROM dbo.EPA_PM25_Raw
 SELECT DISTINCT NAAQS_Primary_Monitor
                ,QA_Primary_Monitor
 FROM dbo.EPA_PM25_Raw
+
+/* 11. Percent Complete ---------------------------------- */
+SELECT Percent_Complete
+      ,COUNT(*) AS Row_Count
+FROM dbo.EPA_PM25_Raw
+GROUP BY Percent_Complete
+ORDER BY Percent_Complete
+-- 0% has same amount of missing records as AQI and PM2.5. Should verify
+
+
+/* 11. 0% Percent Complete correlation to null AQI/PM2.5---------------------------------- */
+SELECT DISTINCT Daily_AQI_Value
+               ,Daily_Mean_PM2_5_Concentration
+FROM dbo.EPA_PM25_Raw
+WHERE Percent_Complete = 0
